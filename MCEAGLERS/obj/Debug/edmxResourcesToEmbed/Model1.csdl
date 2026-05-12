@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="mceaglersDBModel1" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityContainer Name="mceaglersDBEntities1" annotation:LazyLoadingEnabled="true">
+    <FunctionImport Name="SP_KULLANICITABLOSU" ReturnType="Collection(mceaglersDBModel1.SP_KULLANICITABLOSU_Result)" />
+  </EntityContainer>
+  <ComplexType Name="SP_KULLANICITABLOSU_Result">
+    <Property Type="String" Name="UserName" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="UserPassword" Nullable="true" MaxLength="50" />
+  </ComplexType>
+</Schema>

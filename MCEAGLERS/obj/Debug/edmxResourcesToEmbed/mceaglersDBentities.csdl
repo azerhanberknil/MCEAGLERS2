@@ -1,0 +1,238 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="mceaglersDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityContainer Name="mceaglersDBEntities" annotation:LazyLoadingEnabled="true">
+    <FunctionImport Name="SP_OZLUKTABLOSU" ReturnType="Collection(mceaglersDBModel.SP_OZLUKTABLOSU_Result)" />
+    <FunctionImport Name="SP_PERSONELEKLE">
+      <Parameter Name="ID" Mode="In" Type="Int32" />
+      <Parameter Name="AD" Mode="In" Type="String" />
+      <Parameter Name="SOYAD" Mode="In" Type="String" />
+      <Parameter Name="DOGUMYERI" Mode="In" Type="String" />
+      <Parameter Name="DOGUMTARIHI" Mode="In" Type="DateTime" />
+      <Parameter Name="UYRUK" Mode="In" Type="String" />
+      <Parameter Name="CINSIYET" Mode="In" Type="String" />
+      <Parameter Name="ASKERLIK" Mode="In" Type="String" />
+      <Parameter Name="EGITIM" Mode="In" Type="String" />
+      <Parameter Name="MEDENIHAL" Mode="In" Type="String" />
+      <Parameter Name="ADRES" Mode="In" Type="String" />
+      <Parameter Name="EMAIL" Mode="In" Type="String" />
+      <Parameter Name="GSM" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="SP_KULLANICITABLOSU" ReturnType="Collection(mceaglersDBModel.SP_KULLANICITABLOSU_Result)" />
+    <EntitySet Name="CVLERs" EntityType="mceaglersDBModel.CVLER" />
+    <EntitySet Name="DEPARTMen" EntityType="mceaglersDBModel.DEPARTMAN" />
+    <EntitySet Name="LOGINs" EntityType="mceaglersDBModel.LOGIN" />
+    <EntitySet Name="OZLUKs" EntityType="mceaglersDBModel.OZLUK" />
+    <EntitySet Name="SHIFTs" EntityType="mceaglersDBModel.SHIFT" />
+    <EntitySet Name="sysdiagrams" EntityType="mceaglersDBModel.sysdiagram" />
+    <EntitySet Name="YETKIDETAYs" EntityType="mceaglersDBModel.YETKIDETAY" />
+    <EntitySet Name="DEPARTMANTARIHIs" EntityType="mceaglersDBModel.DEPARTMANTARIHI" />
+    <AssociationSet Name="FK_DEPARTMANTARIHI_DEPARTMAN" Association="mceaglersDBModel.FK_DEPARTMANTARIHI_DEPARTMAN">
+      <End Role="DEPARTMAN" EntitySet="DEPARTMen" />
+      <End Role="DEPARTMANTARIHI" EntitySet="DEPARTMANTARIHIs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_LOGIN_YETKIDETAY" Association="mceaglersDBModel.FK_LOGIN_YETKIDETAY">
+      <End Role="YETKIDETAY" EntitySet="YETKIDETAYs" />
+      <End Role="LOGIN" EntitySet="LOGINs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_OZLUK_LOGIN1" Association="mceaglersDBModel.FK_OZLUK_LOGIN1">
+      <End Role="LOGIN" EntitySet="LOGINs" />
+      <End Role="OZLUK" EntitySet="OZLUKs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_DEPARTMANTARIHI_OZLUK" Association="mceaglersDBModel.FK_DEPARTMANTARIHI_OZLUK">
+      <End Role="OZLUK" EntitySet="OZLUKs" />
+      <End Role="DEPARTMANTARIHI" EntitySet="DEPARTMANTARIHIs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Departman_Tarihi_Shift_Sistemi" Association="mceaglersDBModel.FK_Departman_Tarihi_Shift_Sistemi">
+      <End Role="SHIFT" EntitySet="SHIFTs" />
+      <End Role="DEPARTMANTARIHI" EntitySet="DEPARTMANTARIHIs" />
+    </AssociationSet>
+    <FunctionImport Name="SP_DEPARTMANBILGISI" ReturnType="Collection(mceaglersDBModel.SP_DEPARTMANBILGISI_Result)" />
+    <FunctionImport Name="SP_CALISANMAASLARI" ReturnType="Collection(mceaglersDBModel.SP_CALISANMAASLARI_Result)" />
+  </EntityContainer>
+  <ComplexType Name="SP_OZLUKTABLOSU_Result">
+    <Property Type="String" Name="Isim" Nullable="true" MaxLength="250" />
+    <Property Type="String" Name="SoyIsim" Nullable="true" MaxLength="250" />
+    <Property Type="String" Name="DogumYeri" Nullable="true" MaxLength="50" />
+    <Property Type="DateTime" Name="DogumTarihi" Nullable="true" />
+    <Property Type="String" Name="Uyruk" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="Cinsiyet" Nullable="true" MaxLength="10" />
+    <Property Type="String" Name="AskerlikDurumu" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="EgitimDurumu" Nullable="true" MaxLength="250" />
+    <Property Type="String" Name="MedeniHali" Nullable="true" MaxLength="30" />
+    <Property Type="String" Name="Adres" Nullable="true" MaxLength="250" />
+    <Property Type="String" Name="E_Posta" Nullable="true" MaxLength="250" />
+    <Property Type="String" Name="GSM" Nullable="true" MaxLength="20" />
+  </ComplexType>
+  <ComplexType Name="SP_KULLANICITABLOSU_Result">
+    <Property Type="String" Name="UserName" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="UserPassword" Nullable="true" MaxLength="50" />
+  </ComplexType>
+  <EntityType Name="CVLER">
+    <Key>
+      <PropertyRef Name="CVID" />
+    </Key>
+    <Property Name="CVID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="KABULEDILDIMI" Type="Boolean" />
+    <Property Name="CV" Type="Binary" MaxLength="Max" FixedLength="false" />
+  </EntityType>
+  <EntityType Name="DEPARTMAN">
+    <Key>
+      <PropertyRef Name="DEPARTMANID" />
+    </Key>
+    <Property Name="DEPARTMANID" Type="Byte" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="DEPARTMANADI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="DEPARTMANTARIHIs" Relationship="mceaglersDBModel.FK_DEPARTMANTARIHI_DEPARTMAN" FromRole="DEPARTMAN" ToRole="DEPARTMANTARIHI" />
+  </EntityType>
+  <EntityType Name="LOGIN">
+    <Key>
+      <PropertyRef Name="USERID" />
+    </Key>
+    <Property Name="USERID" Type="Int32" Nullable="false" />
+    <Property Name="USERNAME" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="USERPASSWORD" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="YETKIID" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="YETKIDETAY" Relationship="mceaglersDBModel.FK_LOGIN_YETKIDETAY" FromRole="LOGIN" ToRole="YETKIDETAY" />
+    <NavigationProperty Name="OZLUK" Relationship="mceaglersDBModel.FK_OZLUK_LOGIN1" FromRole="LOGIN" ToRole="OZLUK" />
+  </EntityType>
+  <EntityType Name="OZLUK">
+    <Key>
+      <PropertyRef Name="PERSONELID" />
+    </Key>
+    <Property Name="PERSONELID" Type="Int32" Nullable="false" />
+    <Property Name="AD" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="SOYAD" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="DOGUMYERI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="DOGUMTARIHI" Type="DateTime" Precision="0" />
+    <Property Name="UYRUK" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CINSIYET" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="ASKERLIK" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="EGITIM" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="MEDENIHAL" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+    <Property Name="ADRES" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="EMAIL" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="GSM" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="LOGIN" Relationship="mceaglersDBModel.FK_OZLUK_LOGIN1" FromRole="OZLUK" ToRole="LOGIN" />
+    <NavigationProperty Name="DEPARTMANTARIHIs" Relationship="mceaglersDBModel.FK_DEPARTMANTARIHI_OZLUK" FromRole="OZLUK" ToRole="DEPARTMANTARIHI" />
+  </EntityType>
+  <EntityType Name="SHIFT">
+    <Key>
+      <PropertyRef Name="SHIFTID" />
+    </Key>
+    <Property Name="SHIFTID" Type="Byte" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SHIFTADI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="GUNCALISMASAAT" Type="Int32" />
+    <Property Name="BASLANGIC" Type="Time" Precision="7" />
+    <Property Name="BITIS" Type="Time" Precision="7" />
+    <NavigationProperty Name="DEPARTMANTARIHIs" Relationship="mceaglersDBModel.FK_Departman_Tarihi_Shift_Sistemi" FromRole="SHIFT" ToRole="DEPARTMANTARIHI" />
+  </EntityType>
+  <EntityType Name="sysdiagram">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+    <Property Name="principal_id" Type="Int32" Nullable="false" />
+    <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="version" Type="Int32" />
+    <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+  </EntityType>
+  <EntityType Name="YETKIDETAY">
+    <Key>
+      <PropertyRef Name="YETKIID" />
+    </Key>
+    <Property Name="YETKIID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="YETKI" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="HAFTACALISMASAAT" Type="Int32" />
+    <Property Name="MAAS" Type="Decimal" Precision="19" Scale="4" />
+    <NavigationProperty Name="LOGINs" Relationship="mceaglersDBModel.FK_LOGIN_YETKIDETAY" FromRole="YETKIDETAY" ToRole="LOGIN" />
+  </EntityType>
+  <EntityType Name="DEPARTMANTARIHI">
+    <Key>
+      <PropertyRef Name="PERSONELID" />
+      <PropertyRef Name="DEPARTMANID" />
+      <PropertyRef Name="SHIFTID" />
+    </Key>
+    <Property Name="PERSONELID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="None" />
+    <Property Name="DEPARTMANID" Type="Byte" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SHIFTID" Type="Byte" Nullable="false" />
+    <Property Name="ISEBASLAMATARIH" Type="DateTime" Precision="0" />
+    <Property Name="TERFITARIH" Type="DateTime" Precision="0" />
+    <Property Name="ISTENCIKISTARIH" Type="DateTime" Precision="0" />
+    <NavigationProperty Name="DEPARTMAN" Relationship="mceaglersDBModel.FK_DEPARTMANTARIHI_DEPARTMAN" FromRole="DEPARTMANTARIHI" ToRole="DEPARTMAN" />
+    <NavigationProperty Name="OZLUK" Relationship="mceaglersDBModel.FK_DEPARTMANTARIHI_OZLUK" FromRole="DEPARTMANTARIHI" ToRole="OZLUK" />
+    <NavigationProperty Name="SHIFT" Relationship="mceaglersDBModel.FK_Departman_Tarihi_Shift_Sistemi" FromRole="DEPARTMANTARIHI" ToRole="SHIFT" />
+  </EntityType>
+  <Association Name="FK_DEPARTMANTARIHI_DEPARTMAN">
+    <End Type="mceaglersDBModel.DEPARTMAN" Role="DEPARTMAN" Multiplicity="1" />
+    <End Type="mceaglersDBModel.DEPARTMANTARIHI" Role="DEPARTMANTARIHI" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DEPARTMAN">
+        <PropertyRef Name="DEPARTMANID" />
+      </Principal>
+      <Dependent Role="DEPARTMANTARIHI">
+        <PropertyRef Name="DEPARTMANID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_LOGIN_YETKIDETAY">
+    <End Type="mceaglersDBModel.YETKIDETAY" Role="YETKIDETAY" Multiplicity="1" />
+    <End Type="mceaglersDBModel.LOGIN" Role="LOGIN" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="YETKIDETAY">
+        <PropertyRef Name="YETKIID" />
+      </Principal>
+      <Dependent Role="LOGIN">
+        <PropertyRef Name="YETKIID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_OZLUK_LOGIN1">
+    <End Type="mceaglersDBModel.LOGIN" Role="LOGIN" Multiplicity="1" />
+    <End Type="mceaglersDBModel.OZLUK" Role="OZLUK" Multiplicity="0..1" />
+    <ReferentialConstraint>
+      <Principal Role="LOGIN">
+        <PropertyRef Name="USERID" />
+      </Principal>
+      <Dependent Role="OZLUK">
+        <PropertyRef Name="PERSONELID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_DEPARTMANTARIHI_OZLUK">
+    <End Type="mceaglersDBModel.OZLUK" Role="OZLUK" Multiplicity="1" />
+    <End Type="mceaglersDBModel.DEPARTMANTARIHI" Role="DEPARTMANTARIHI" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="OZLUK">
+        <PropertyRef Name="PERSONELID" />
+      </Principal>
+      <Dependent Role="DEPARTMANTARIHI">
+        <PropertyRef Name="PERSONELID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Departman_Tarihi_Shift_Sistemi">
+    <End Type="mceaglersDBModel.SHIFT" Role="SHIFT" Multiplicity="1" />
+    <End Type="mceaglersDBModel.DEPARTMANTARIHI" Role="DEPARTMANTARIHI" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SHIFT">
+        <PropertyRef Name="SHIFTID" />
+      </Principal>
+      <Dependent Role="DEPARTMANTARIHI">
+        <PropertyRef Name="SHIFTID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <ComplexType Name="SP_DEPARTMANBILGISI_Result">
+    <Property Type="String" Name="Column1" Nullable="true" MaxLength="250" />
+    <Property Type="String" Name="Column2" Nullable="true" MaxLength="250" />
+    <Property Type="String" Name="Column3" Nullable="true" MaxLength="50" />
+    <Property Type="DateTime" Name="ISEBASLAMATARIH" Nullable="true" />
+    <Property Type="DateTime" Name="ISTENCIKISTARIH" Nullable="true" />
+    <Property Type="DateTime" Name="TERFITARIH" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="SP_CALISANMAASLARI_Result">
+    <Property Type="String" Name="Column1" Nullable="true" MaxLength="250" />
+    <Property Type="String" Name="Column2" Nullable="true" MaxLength="250" />
+    <Property Type="String" Name="Column3" Nullable="true" MaxLength="100" />
+    <Property Type="Decimal" Name="Column4" Nullable="true" Precision="19" />
+  </ComplexType>
+</Schema>

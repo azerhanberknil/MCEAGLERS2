@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="mceaglersDBModel1StoreContainer" CdmEntityContainer="mceaglersDBEntities1">
+    <FunctionImportMapping FunctionImportName="SP_KULLANICITABLOSU" FunctionName="mceaglersDBModel1.Store.SP_KULLANICITABLOSU">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="mceaglersDBModel1.SP_KULLANICITABLOSU_Result">
+          <ScalarProperty Name="UserName" ColumnName="UserName" />
+          <ScalarProperty Name="UserPassword" ColumnName="UserPassword" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+  </EntityContainerMapping>
+</Mapping>

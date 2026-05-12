@@ -1,0 +1,207 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="mceaglersDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="CVLER">
+    <Key>
+      <PropertyRef Name="CVID" />
+    </Key>
+    <Property Name="CVID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="KABULEDILDIMI" Type="bit" />
+    <Property Name="CV" Type="varbinary(max)" />
+  </EntityType>
+  <EntityType Name="DEPARTMAN">
+    <Key>
+      <PropertyRef Name="DEPARTMANID" />
+    </Key>
+    <Property Name="DEPARTMANID" Type="tinyint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="DEPARTMANADI" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'mceaglersDB.dbo.DEPARTMANTARIHI' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="DEPARTMANTARIHI">
+    <Key>
+      <PropertyRef Name="PERSONELID" />
+      <PropertyRef Name="DEPARTMANID" />
+      <PropertyRef Name="SHIFTID" />
+    </Key>
+    <Property Name="PERSONELID" Type="int" Nullable="false" />
+    <Property Name="DEPARTMANID" Type="tinyint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="SHIFTID" Type="tinyint" Nullable="false" />
+    <Property Name="ISEBASLAMATARIH" Type="date" />
+    <Property Name="TERFITARIH" Type="date" />
+    <Property Name="ISTENCIKISTARIH" Type="date" />
+  </EntityType>
+  <EntityType Name="LOGIN">
+    <Key>
+      <PropertyRef Name="USERID" />
+    </Key>
+    <Property Name="USERID" Type="int" Nullable="false" />
+    <Property Name="USERNAME" Type="nvarchar" MaxLength="50" />
+    <Property Name="USERPASSWORD" Type="nvarchar" MaxLength="50" />
+    <Property Name="YETKIID" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="OZLUK">
+    <Key>
+      <PropertyRef Name="PERSONELID" />
+    </Key>
+    <Property Name="PERSONELID" Type="int" Nullable="false" />
+    <Property Name="AD" Type="nvarchar" MaxLength="250" />
+    <Property Name="SOYAD" Type="nvarchar" MaxLength="250" />
+    <Property Name="DOGUMYERI" Type="nvarchar" MaxLength="50" />
+    <Property Name="DOGUMTARIHI" Type="date" />
+    <Property Name="UYRUK" Type="nvarchar" MaxLength="50" />
+    <Property Name="CINSIYET" Type="nvarchar" MaxLength="10" />
+    <Property Name="ASKERLIK" Type="nvarchar" MaxLength="50" />
+    <Property Name="EGITIM" Type="nvarchar" MaxLength="250" />
+    <Property Name="MEDENIHAL" Type="nvarchar" MaxLength="30" />
+    <Property Name="ADRES" Type="nvarchar" MaxLength="250" />
+    <Property Name="EMAIL" Type="nvarchar" MaxLength="250" />
+    <Property Name="GSM" Type="nvarchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="SHIFT">
+    <Key>
+      <PropertyRef Name="SHIFTID" />
+    </Key>
+    <Property Name="SHIFTID" Type="tinyint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="SHIFTADI" Type="nvarchar" MaxLength="50" />
+    <Property Name="GUNCALISMASAAT" Type="int" />
+    <Property Name="BASLANGIC" Type="time" Precision="7" />
+    <Property Name="BITIS" Type="time" Precision="7" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+    <Property Name="principal_id" Type="int" Nullable="false" />
+    <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="version" Type="int" />
+    <Property Name="definition" Type="varbinary(max)" />
+  </EntityType>
+  <EntityType Name="YETKIDETAY">
+    <Key>
+      <PropertyRef Name="YETKIID" />
+    </Key>
+    <Property Name="YETKIID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="YETKI" Type="nvarchar" MaxLength="100" />
+    <Property Name="HAFTACALISMASAAT" Type="int" />
+    <Property Name="MAAS" Type="money" />
+  </EntityType>
+  <Association Name="FK_Departman Tarihi_Shift Sistemi">
+    <End Role="SHIFT" Type="Self.SHIFT" Multiplicity="1" />
+    <End Role="DEPARTMANTARIHI" Type="Self.DEPARTMANTARIHI" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SHIFT">
+        <PropertyRef Name="SHIFTID" />
+      </Principal>
+      <Dependent Role="DEPARTMANTARIHI">
+        <PropertyRef Name="SHIFTID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_DEPARTMANTARIHI_DEPARTMAN">
+    <End Role="DEPARTMAN" Type="Self.DEPARTMAN" Multiplicity="1" />
+    <End Role="DEPARTMANTARIHI" Type="Self.DEPARTMANTARIHI" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DEPARTMAN">
+        <PropertyRef Name="DEPARTMANID" />
+      </Principal>
+      <Dependent Role="DEPARTMANTARIHI">
+        <PropertyRef Name="DEPARTMANID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_DEPARTMANTARIHI_OZLUK">
+    <End Role="OZLUK" Type="Self.OZLUK" Multiplicity="1" />
+    <End Role="DEPARTMANTARIHI" Type="Self.DEPARTMANTARIHI" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="OZLUK">
+        <PropertyRef Name="PERSONELID" />
+      </Principal>
+      <Dependent Role="DEPARTMANTARIHI">
+        <PropertyRef Name="PERSONELID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_LOGIN_YETKIDETAY">
+    <End Role="YETKIDETAY" Type="Self.YETKIDETAY" Multiplicity="1" />
+    <End Role="LOGIN" Type="Self.LOGIN" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="YETKIDETAY">
+        <PropertyRef Name="YETKIID" />
+      </Principal>
+      <Dependent Role="LOGIN">
+        <PropertyRef Name="YETKIID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_OZLUK_LOGIN1">
+    <End Role="LOGIN" Type="Self.LOGIN" Multiplicity="1" />
+    <End Role="OZLUK" Type="Self.OZLUK" Multiplicity="0..1" />
+    <ReferentialConstraint>
+      <Principal Role="LOGIN">
+        <PropertyRef Name="USERID" />
+      </Principal>
+      <Dependent Role="OZLUK">
+        <PropertyRef Name="PERSONELID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Function Name="SP_CALISANMAASLARI" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+  <Function Name="SP_DEPARTMANBILGISI" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+  <Function Name="SP_KULLANICITABLOSU" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+  <Function Name="SP_OZLUKTABLOSU" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+  <Function Name="SP_PERSONELEKLE" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+    <Parameter Name="AD" Type="nvarchar" Mode="In" />
+    <Parameter Name="SOYAD" Type="nvarchar" Mode="In" />
+    <Parameter Name="DOGUMYERI" Type="nvarchar" Mode="In" />
+    <Parameter Name="DOGUMTARIHI" Type="date" Mode="In" />
+    <Parameter Name="UYRUK" Type="nvarchar" Mode="In" />
+    <Parameter Name="CINSIYET" Type="nvarchar" Mode="In" />
+    <Parameter Name="ASKERLIK" Type="nvarchar" Mode="In" />
+    <Parameter Name="EGITIM" Type="nvarchar" Mode="In" />
+    <Parameter Name="MEDENIHAL" Type="nvarchar" Mode="In" />
+    <Parameter Name="ADRES" Type="nvarchar" Mode="In" />
+    <Parameter Name="EMAIL" Type="nvarchar" Mode="In" />
+    <Parameter Name="GSM" Type="nvarchar" Mode="In" />
+  </Function>
+  <EntityContainer Name="mceaglersDBModelStoreContainer">
+    <EntitySet Name="CVLER" EntityType="Self.CVLER" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DEPARTMAN" EntityType="Self.DEPARTMAN" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="LOGIN" EntityType="Self.LOGIN" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="OZLUK" EntityType="Self.OZLUK" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="SHIFT" EntityType="Self.SHIFT" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="YETKIDETAY" EntityType="Self.YETKIDETAY" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DEPARTMANTARIHI" EntityType="Self.DEPARTMANTARIHI" store:Type="Tables" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [DEPARTMANTARIHI].[PERSONELID] AS [PERSONELID], 
+    [DEPARTMANTARIHI].[DEPARTMANID] AS [DEPARTMANID], 
+    [DEPARTMANTARIHI].[SHIFTID] AS [SHIFTID], 
+    [DEPARTMANTARIHI].[ISEBASLAMATARIH] AS [ISEBASLAMATARIH], 
+    [DEPARTMANTARIHI].[TERFITARIH] AS [TERFITARIH], 
+    [DEPARTMANTARIHI].[ISTENCIKISTARIH] AS [ISTENCIKISTARIH]
+    FROM [dbo].[DEPARTMANTARIHI] AS [DEPARTMANTARIHI]</DefiningQuery>
+    </EntitySet>
+    <AssociationSet Name="FK_Departman Tarihi_Shift Sistemi" Association="Self.FK_Departman Tarihi_Shift Sistemi">
+      <End Role="SHIFT" EntitySet="SHIFT" />
+      <End Role="DEPARTMANTARIHI" EntitySet="DEPARTMANTARIHI" />
+    </AssociationSet>
+    <AssociationSet Name="FK_DEPARTMANTARIHI_DEPARTMAN" Association="Self.FK_DEPARTMANTARIHI_DEPARTMAN">
+      <End Role="DEPARTMAN" EntitySet="DEPARTMAN" />
+      <End Role="DEPARTMANTARIHI" EntitySet="DEPARTMANTARIHI" />
+    </AssociationSet>
+    <AssociationSet Name="FK_DEPARTMANTARIHI_OZLUK" Association="Self.FK_DEPARTMANTARIHI_OZLUK">
+      <End Role="OZLUK" EntitySet="OZLUK" />
+      <End Role="DEPARTMANTARIHI" EntitySet="DEPARTMANTARIHI" />
+    </AssociationSet>
+    <AssociationSet Name="FK_LOGIN_YETKIDETAY" Association="Self.FK_LOGIN_YETKIDETAY">
+      <End Role="YETKIDETAY" EntitySet="YETKIDETAY" />
+      <End Role="LOGIN" EntitySet="LOGIN" />
+    </AssociationSet>
+    <AssociationSet Name="FK_OZLUK_LOGIN1" Association="Self.FK_OZLUK_LOGIN1">
+      <End Role="LOGIN" EntitySet="LOGIN" />
+      <End Role="OZLUK" EntitySet="OZLUK" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>
